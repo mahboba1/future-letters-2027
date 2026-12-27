@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter to My Future Self</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1633;--deep:#17234a;--gold:#d8b56a;--paper:#fbf5e8;--ink:#27304d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--paper);font:17px/1.65 "Nunito Sans",sans-serif}
+main{position:relative;max-width:740px;margin:auto;padding:32px 18px 70px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:.4em 0}
+h2{font-size:2rem;margin:.2em 0}
+.view{display:none;animation:in .6s}.view.on{display:block}
+.center{text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+button{font:600 1rem "Nunito Sans",sans-serif;padding:12px 24px;margin:6px;border:1px solid var(--gold);border-radius:30px;background:var(--gold);color:var(--navy);cursor:pointer}
+button.alt{background:transparent;color:var(--gold)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:24px;margin:22px 0;box-shadow:0 15px 40px #0006}
+.sheet h2{color:#76571c}
+input:not([type=radio]),textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--gold);padding:6px 2px}
+textarea{min-height:192px;line-height:32px;resize:vertical;background:repeating-linear-gradient(transparent 0 31px,#d8b56a66 31px 32px);background-attachment:local;border:0}
+#future{min-height:384px}
+.sheet button.alt,.chips button{color:var(--ink);font-size:.9rem;padding:7px 14px}
+details{border:1px solid var(--gold);border-radius:8px;padding:12px 16px}
+.chips button{background:var(--paper)}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere}
+.env{position:relative;width:230px;height:145px;margin:80px auto 30px;animation:float 5s ease-in-out infinite}
+.env i{position:absolute;inset:0;background:#e9dcbc;border-radius:6px}
+.env .note{inset:-55px 18px 30px;background:var(--paper);background-image:repeating-linear-gradient(transparent 0 17px,#27304d33 17px 18px);animation:rise 2s .5s both}
+.env .front{background:#dcc99c;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env.sealed .note{display:none}
+.env.sealed .front{clip-path:none;background:linear-gradient(155deg,transparent 49.6%,#b99c60 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(205deg,transparent 49.6%,#b99c60 50%,transparent 51%) right/50% 100% no-repeat,#dcc99c}
+.seal{position:absolute;left:87px;top:52px;width:56px;height:56px;border-radius:50%;background:#9d3040;color:#f3d999;font:30px/56px serif;text-align:center;animation:stamp .7s .5s both}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes rise{from{transform:translateY(60px)}}
+@keyframes stamp{from{transform:scale(2.5);opacity:0}}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--gold);animation:glow 4s infinite;pointer-events:none}
+@keyframes glow{50%{opacity:.15}}
+.trap{position:absolute;left:-9999px}
+#error{color:#ffd0c8;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="view on center" id="welcome">
+  <h1>A Letter to My Future Self</h1>
+  <p><em>“One year from now, you will read the words you write today.”</em></p>
+  <div class="env" aria-hidden="true"><i></i><i class="note"></i><i class="front"></i></div>
+  <p>Another year is coming to an end. Before we welcome a new beginning, take a moment to think about your journey.</p>
+  <p>What have you learned? What do you want to change? What are your dreams? What do you hope to achieve?</p>
+  <p>Write a letter to the person you will become one year from now. Your letter will be saved privately and returned to you at the end of 2027.</p>
+  <button id="start">Write My Letter</button>
+</section>
+
+<section class="view" id="write">
+  <div class="sheet">
+    <h2>First, who is writing?</h2>
+    <p><label>First name or nickname (required)<input id="name" maxlength="60" autocomplete="off"></label></p>
+    <p>Your group (required):<br>
+      <label><input type="radio" name="group" value="Intermediate"> Intermediate</label> &nbsp;
+      <label><input type="radio" name="group" value="Upper-Intermediate"> Upper-Intermediate</label></p>
+    <p>Other students cannot see your letter. Only the organisers who manage the saved letters can see it.</p>
+  </div>
+  <p>Answer any questions you like, in any section. You don’t have to fill every page.</p>
+  <details>
+    <summary>Need help with your English? Tap for expressions</summary>
+    <p>Tap inside a writing area, then choose an expression.</p>
+    <div id="chips" class="chips"></div>
+  </details>
+  <div id="sections"></div>
+  <label class="trap" aria-hidden="true">Leave empty<input id="website" tabindex="-1" autocomplete="off"></label>
+  <p class="center"><span id="count">0</span> / 10,000 characters</p>
+  <p id="warn" class="center" role="alert"></p>
+  <p class="center"><button id="toPreview">Preview My Letter</button></p>
+</section>
+
+<section class="view" id="check">
+  <h2>Read it once more</h2>
+  <div class="sheet"><p id="meta"></p><div id="preview"></div></div>
+  <p id="error" role="alert"></p>
+  <div id="actions" class="center"><button class="alt" id="edit">Edit My Letter</button><button id="ask">Submit My Letter</button></div>
+  <div id="confirm" class="center" hidden>
+    <p>Are you ready to send your letter to your future self?</p>
+    <button class="alt" id="no">Not yet</button><button id="send">Yes, send it</button>
+  </div>
+</section>
+
+<section class="view center" id="done">
+  <h1>Your Letter Has Been Sent!</h1>
+  <div class="env sealed" aria-hidden="true"><i></i><i class="front"></i><span class="seal">✦</span></div>
+  <p>Your words are now safely saved for the future.</p>
+  <p>One year from now, you will have the chance to read this letter again and see how much you have grown.</p>
+  <p>Keep dreaming. Keep learning. Keep moving forward.</p>
+  <p>See you in December 2027!</p>
+  <button class="alt" onclick="location.reload()">Finish</button>
+</section>
+</main>
+
+<script>
+// PASTE YOUR APPS SCRIPT WEB APP URL HERE (it ends in /exec)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzEgOytenD8LymtIAFMn65jlWQVR8V_VjaDG5wIc_EhAQO_d63CJ0l2Z1VYU9dswTE/exec";
+
+const $ = id => document.getElementById(id);
+const SECTIONS = [
+ ["past","Before I Look Ahead...",["What was the most memorable moment of 2026?","What achievement are you proud of?","What was the biggest challenge you faced?","What important lesson did you learn?","What are you grateful for?"]],
+ ["goals","The Person I Want to Become",["What are your three biggest goals for 2027?","What skill would you like to develop?","What habit would you like to build or break?","What would you like to improve in your English?","What new experience would you like to have?"]],
+ ["dreams","What I Hope for...",["What is one dream you really want to achieve?","Is there a place you hope to visit?","What kind of person do you want to become?","What do you hope will change in your life?","What would make 2027 a successful year for you?"]],
+ ["future","Dear Future Me...",[]]
+];
+const OPENING = "Dear future me,\n\nI hope you are doing well. As I am writing this letter, I have many hopes and plans for the coming year.\n\nI hope that by the time you read this letter...";
+const PHRASES = {
+ "Intermediate":["One of my main goals is","I hope to","I would like to improve","I want to become better at","I am looking forward to","I hope I will be able to"],
+ "Upper-Intermediate":["One of the things I am determined to achieve is","Looking back on this year","I would like to step outside my comfort zone.","I hope to overcome","By the end of 2027, I aim to have","Regardless of the challenges, I want to","I want to make the most of every opportunity."]
+};
+
+$("sections").innerHTML = SECTIONS.map(([id,title,qs]) =>
+  `<div class="sheet"><h2>${title}</h2><ul>${qs.map(q=>`<li>${q}</li>`).join("")}</ul>
+   ${id==="future" ? '<button class="alt" id="opening">Use the suggested opening</button>' : ""}
+   <textarea id="${id}" aria-label="${title}" placeholder="${id==="future" ? OPENING : "Write here..."}"></textarea></div>`).join("");
+
+let area = $("future"), letter = "", sentId = "", signature = "", sending = false;
+document.addEventListener("focusin", e => { if (e.target.tagName === "TEXTAREA") area = e.target; });
+
+for (const [level,list] of Object.entries(PHRASES)) {
+  const h = document.createElement("p"); h.textContent = level; $("chips").append(h);
+  list.forEach(text => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = () => insert(text + " ");
+    $("chips").append(b);
+  });
+}
+function insert(text){
+  area.setRangeText(text, area.selectionStart, area.selectionEnd, "end");
+  area.focus(); count();
+}
+$("opening").onclick = () => { area = $("future"); if (!area.value) insert(OPENING + " "); };
+
+function build(){
+  return SECTIONS.filter(([id]) => $(id).value.trim())
+    .map(([id,title]) => (id==="future" ? "" : title + "\n") + $(id).value).join("\n\n");
+}
+function count(){ $("count").textContent = build().length.toLocaleString("en"); }
+$("sections").addEventListener("input", count);
+
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  scrollTo({top:0, behavior:"smooth"});
+}
+const group = () => document.querySelector("[name=group]:checked")?.value;
+
+$("start").onclick = () => show("write");
+$("toPreview").onclick = () => {
+  letter = build();
+  const problem = !$("name").value.trim() ? "Please enter your name or nickname (at the top)."
+    : !group() ? "Please choose your group (at the top)."
+    : !letter ? "Your letter is empty. Write something first."
+    : letter.length > 10000 ? "Your letter is too long. Please shorten it to 10,000 characters." : "";
+  $("warn").textContent = problem;
+  if (problem) return;
+  $("meta").textContent = `From: ${$("name").value.trim()} | Group: ${group()} | Date: ${new Date().toLocaleDateString("en-GB",{dateStyle:"long"})}`;
+  $("preview").textContent = letter;
+  $("error").textContent = ""; choose(false); show("check");
+};
+function choose(on){ $("confirm").hidden = !on; $("actions").hidden = on; }
+$("edit").onclick = () => show("write");
+$("ask").onclick = () => choose(true);
+$("no").onclick = () => choose(false);
+
+$("send").onclick = async () => {
+  if (sending) return;
+  if (!ENDPOINT.startsWith("https://")) { $("error").textContent = "The website is not connected yet. Please tell your teacher."; return; }
+  const data = { name:$("name").value.trim(), group:group(), letter, website:$("website").value };
+  // Same letter keeps the same ID, so a retry cannot create a second row.
+  const sig = JSON.stringify(data);
+  if (sig !== signature) { signature = sig; sentId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10); }
+  sending = true;
+  $("send").disabled = $("no").disabled = true;
+  $("send").textContent = "Sending your letter…";
+  $("error").textContent = "";
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try {
+    // A plain string body avoids a CORS preflight, which Apps Script cannot answer.
+    const res = await fetch(ENDPOINT, { method:"POST", body:JSON.stringify({...data, id:sentId}), signal:stop.signal });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error);
+    SECTIONS.forEach(([id]) => $(id).value = "");
+    $("name").value = letter = ""; $("preview").textContent = $("meta").textContent = "";
+    show("done");
+  } catch (e) {
+    $("error").textContent = "We could not confirm that your letter was saved. Keep this page open, check your internet and try again. If it still fails, copy your letter and tell your teacher.";
+    choose(false);
+  } finally {
+    clearTimeout(timer); sending = false;
+    $("send").disabled = $("no").disabled = false;
+    $("send").textContent = "Yes, send it";
+  }
+};
+addEventListener("beforeunload", e => { if (build()) e.preventDefault(); });
+
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement("span"); s.className = "star";
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s`;
+  document.body.append(s);
+}
+</script>
+</body>
+</html>
